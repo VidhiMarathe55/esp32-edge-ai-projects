@@ -1,0 +1,58 @@
+menu "Camera trap"
+
+    config TRAP_LOCATION
+        string "Where this trap is (sent in alerts)"
+        default "campus trail"
+
+    config TRAP_DIFF_THRESHOLD
+        int "Luma change that counts as motion (0-255)"
+        range 4 80
+        default 18
+
+    config TRAP_CONFIRM_K
+        int "Blob must be seen in K ..."
+        range 1 8
+        default 3
+
+    config TRAP_CONFIRM_N
+        int "... of the last N frames"
+        range 1 8
+        default 5
+
+    config TRAP_BURST
+        int "Photos per event"
+        range 1 10
+        default 3
+
+    config TRAP_BURST_GAP_MS
+        int "Gap between burst photos (ms)"
+        default 300
+
+    config TRAP_JPEG_QUALITY
+        int "JPEG quality (1-100)"
+        range 1 100
+        default 80
+
+    config TRAP_NIGHT_LUMA
+        int "Mean luma below which it is 'night'"
+        default 45
+
+    config TRAP_IR_GPIO
+        int "GPIO driving an external 850 nm IR LED board (-1 = none)"
+        range -1 54
+        default -1
+        help
+            For example GPIO10 on the expansion header, through a logic-level MOSFET.
+            IR light does not disturb most animals; the white fill light does.
+
+    config TRAP_USE_FILL_LIGHT
+        bool "Also use the board's white fill light at night"
+        default n
+
+    config TRAP_FILL_LIGHT_PERCENT
+        int "Fill light brightness (%)"
+        depends on TRAP_USE_FILL_LIGHT
+        range 1 100
+        default 30
+
+endmenu

@@ -1,0 +1,7 @@
+dependencies:
+  idf: ">=5.5"
+  ## MIPI-CSI camera + ISP through a V4L2-style API (brings in esp_cam_sensor with the OV2710 driver)
+  espressif/esp_video: "~2.6"
+  ## Wi-Fi on the on-board ESP32-C6
+  espressif/esp_wifi_remote: ">=1.0"
+  espressif/esp_hosted: ">=2.11"
