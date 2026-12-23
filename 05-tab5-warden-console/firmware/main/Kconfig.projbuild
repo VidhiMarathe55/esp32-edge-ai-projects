@@ -1,0 +1,8 @@
+menu "Warden console"
+
+    config CONSOLE_ALARM_VOLUME
+        int "Alarm volume (0-100)"
+        range 0 100
+        default 70
+
+endmenu
