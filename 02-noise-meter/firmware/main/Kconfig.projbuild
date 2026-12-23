@@ -1,0 +1,26 @@
+menu "Noise meter"
+
+    config NOISE_CAL_OFFSET_DB
+        int "Calibration: dB SPL at 0 dBFS"
+        default 120
+        help
+            Added to the measured dBFS level to get dB SPL. 120 suits a typical
+            MEMS microphone (-26 dBFS at 94 dB SPL). Calibrate against a reference
+            meter or a phone app and adjust.
+
+    config NOISE_LOUD_DB
+        int "Default loud limit (dBA)"
+        range 35 90
+        default 55
+        help
+            Starting LOUD limit; turn the knob to change it. BUSY starts 10 dB lower.
+
+    config NOISE_HOLD_S
+        int "Seconds above the limit before the warning"
+        default 5
+
+    config NOISE_LOG_PERIOD_S
+        int "Logging interval (s)"
+        default 60
+
+endmenu
