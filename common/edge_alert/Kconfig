@@ -1,0 +1,19 @@
+menu "Edge alert (Wi-Fi)"
+
+    config EDGE_ALERT_WIFI_SSID
+        string "Wi-Fi SSID (empty = no Wi-Fi)"
+        default ""
+
+    config EDGE_ALERT_WIFI_PASSWORD
+        string "Wi-Fi password"
+        default ""
+
+    config EDGE_ALERT_NODE_NAME
+        string "Name of this node in alerts"
+        default "node-01"
+
+    config EDGE_ALERT_UDP_PORT
+        int "UDP broadcast port"
+        default 47474
+
+endmenu
