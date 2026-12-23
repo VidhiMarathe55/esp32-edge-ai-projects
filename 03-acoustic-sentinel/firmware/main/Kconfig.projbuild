@@ -1,0 +1,19 @@
+menu "Acoustic sentinel"
+
+    config SENTINEL_LOCATION
+        string "Where this node is (sent in alerts)"
+        default "hostel corridor"
+
+    config SENTINEL_ON_DB
+        int "Event threshold above the noise floor (dB)"
+        range 6 30
+        default 12
+
+    config SENTINEL_SAVE_OTHER_CLIPS
+        bool "Also save clips of loud sounds that matched no class"
+        default n
+        help
+            Useful while collecting a dataset: every loud sound gets a WAV clip
+            you can label later. Uses more SD space.
+
+endmenu
