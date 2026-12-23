@@ -11,3 +11,6 @@ CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
 # Wi-Fi through the on-board ESP32-C6 (esp_hosted); pin preset for the P4-EYE board
 CONFIG_ESP_HOSTED_CP_TARGET_ESP32C6=y
 CONFIG_ESP32P4_EYE_C6_BOARD=y
+
+# 3 MB app partition (the Wi-Fi and camera stacks do not fit in the default 1 MB)
+CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE=y
